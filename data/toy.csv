@@ -1,0 +1,21 @@
+origen,destino,operador,distancia,hora_salida,duracion
+Bogota,Medellin,Copetran,415,06:00,08:00
+Bogota,Cali,Expreso Bolivariano,460,09:00,09:00
+Bogota,Bucaramanga,Berlinas del Fonce,400,12:00,07:30
+Medellin,Cali,Expreso Brasilia,420,10:00,08:30
+Medellin,Cartagena,Omega,640,13:00,12:00
+Cali,Cartagena,Expreso Palmira,900,08:00,14:00
+Cali,Pasto,Transipiales,380,11:00,08:00
+Cartagena,Barranquilla,Expreso Brasilia,120,07:00,03:00
+Barranquilla,Santa Marta,Flota Magdalena,100,09:00,02:30
+Bucaramanga,Cucuta,Empresa Arauca,200,09:00,04:00
+Cucuta,Arauca,Empresa Arauca,180,15:30,04:00
+Pereira,Medellin,Coonorte,220,06:00,04:30
+Manizales,Pereira,Flota Occidental,60,07:00,01:30
+Armenia,Pereira,Velotax,45,06:00,01:00
+Ibague,Bogota,Rapido Tolima,200,06:00,04:30
+Neiva,Ibague,Velotax,210,12:00,04:00
+Villavicencio,Bogota,Flota La Macarena,120,06:00,03:00
+Tunja,Bogota,Unitransco,150,06:00,03:30
+Popayan,Cali,Flota Ospina,140,06:00,03:00
+Pasto,Bogota,Expreso Brasilia,800,12:00,16:00

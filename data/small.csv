@@ -1,0 +1,49 @@
+origen,destino,operador,distancia,hora_salida,duracion
+Bogota,Medellin,Copetran,415,06:00,08:00
+Bogota,Cali,Expreso Bolivariano,460,09:00,09:00
+Bogota,Bucaramanga,Berlinas del Fonce,400,12:00,07:30
+Bogota,Villavicencio,Flota La Macarena,120,15:00,03:00
+Bogota,Tunja,Unitransco,150,18:00,03:30
+Medellin,Bogota,Rapido Ochoa,415,06:30,08:00
+Medellin,Cali,Expreso Brasilia,420,10:00,08:30
+Medellin,Cartagena,Omega,640,13:00,12:00
+Medellin,Pereira,Coonorte,220,16:00,04:30
+Cali,Bogota,Velotax,460,05:00,09:00
+Cali,Medellin,Expreso Palmira,420,08:00,08:30
+Cali,Pasto,Transipiales,380,11:00,08:00
+Cali,Popayan,Flota Ospina,140,14:00,03:00
+Cartagena,Barranquilla,Berlinas del Fonce,120,07:00,03:00
+Cartagena,Medellin,Expreso Bolivariano,640,13:00,12:00
+Cartagena,Bogota,Expreso Brasilia,1050,16:00,19:00
+Barranquilla,Cartagena,Expreso Brasilia,120,06:00,03:00
+Barranquilla,Santa Marta,Flota Magdalena,100,09:00,02:30
+Barranquilla,Bogota,Copetran,1000,18:00,18:00
+Bucaramanga,Bogota,Copetran,400,06:00,07:30
+Bucaramanga,Cucuta,Empresa Arauca,200,09:00,04:00
+Bucaramanga,Medellin,Rapido Ochoa,380,12:00,07:00
+Cucuta,Bogota,Expreso Bolivariano,550,09:30,10:00
+Cucuta,Bucaramanga,Copetran,200,06:30,04:00
+Pereira,Medellin,Coonorte,220,06:00,04:30
+Pereira,Cali,Expreso Palmira,210,09:00,04:00
+Manizales,Pereira,Flota Occidental,60,07:00,01:30
+Manizales,Bogota,Expreso Bolivariano,295,13:00,06:30
+Armenia,Cali,Expreso Palmira,180,09:00,03:30
+Armenia,Ibague,Rapido Tolima,140,18:00,03:00
+Ibague,Bogota,Rapido Tolima,200,06:00,04:30
+Ibague,Neiva,Velotax,210,12:00,04:00
+Pasto,Cali,Transipiales,380,06:00,08:00
+Pasto,Bogota,Expreso Brasilia,800,12:00,16:00
+Villavicencio,Bogota,Flota La Macarena,120,06:00,03:00
+Villavicencio,Yopal,Libertadores,210,09:00,04:30
+Neiva,Bogota,Velotax,310,06:00,06:30
+Neiva,Florencia,Continental Bus,180,15:00,04:00
+Monteria,Barranquilla,Coonorte,380,06:00,07:00
+Monteria,Medellin,Rapido Ochoa,400,15:00,07:30
+Santa Marta,Barranquilla,Flota Magdalena,100,06:00,02:30
+Santa Marta,Bogota,Expreso Bolivariano,980,15:00,17:30
+Valledupar,Barranquilla,Libertadores,300,06:00,06:00
+Valledupar,Bucaramanga,Copetran,350,12:00,06:30
+Tunja,Bogota,Unitransco,150,06:00,03:30
+Tunja,Cucuta,Expreso Bolivariano,450,12:00,08:30
+Popayan,Cali,Flota Ospina,140,06:00,03:00
+Popayan,Bogota,Expreso Bolivariano,600,12:00,12:00
