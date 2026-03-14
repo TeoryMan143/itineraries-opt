@@ -3,7 +3,12 @@ package data
 import scala.io.Source
 
 def getRoutes(dataSet: DataSet): List[Route] = {
-  val stream = getClass.getResourceAsStream("/data/toy.csv")
-  val lines = Source.fromInputStream(stream).getLines();
-  List()
+  val stream = getClass.getResourceAsStream("/data/"+dataSet+".csv")
+  val lines = Source.fromInputStream(stream).getLines().drop(1)
+  buildRoutes(lines, List())
+}
+
+def buildRoutes(it: Iterator[String], myList: List[Route]):List[Route] = {
+  if(!it.hasNext) myList
+  else buildRoutes(it, it.next().split(",").toList::myList)
 }
