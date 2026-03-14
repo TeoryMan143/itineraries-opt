@@ -1,6 +1,7 @@
 import org.scalatest.funsuite.AnyFunSuite
+import services.createItineraries
 
-class createItinerariesTest extends AnyFunSuite{
+class createItinerariesTest extends AnyFunSuite {
 
   test("Bogota -> Medellin -> Cali exists") {
 
