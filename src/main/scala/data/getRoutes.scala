@@ -1,5 +1,6 @@
 package data
 
+import scala.annotation.tailrec
 import scala.io.Source
 
 def getRoutes(dataSet: DataSet): List[Route] = {
@@ -8,6 +9,7 @@ def getRoutes(dataSet: DataSet): List[Route] = {
   buildRoutes(lines, List())
 }
 
+@tailrec
 def buildRoutes(it: Iterator[String], myList: List[Route]):List[Route] = {
   if(!it.hasNext) myList
   else buildRoutes(it, it.next().split(",").toList::myList)
