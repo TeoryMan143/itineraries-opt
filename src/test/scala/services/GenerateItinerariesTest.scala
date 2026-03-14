@@ -3,8 +3,7 @@ package services
 import org.scalatest.funsuite.AnyFunSuite
 import data.{RouteProps, getRoutes}
 
-class generateItinerariesTest extends AnyFunSuite {
-
+class GenerateItinerariesTest extends AnyFunSuite {
   test("Bogota -> Medellin -> Cali exists") {
     val result = generateItineraries(getRoutes("toy"),"Bogota", "Cali")
     val allPaths =
