@@ -1,6 +1,7 @@
 package data
 
 import scala.annotation.tailrec
+import scala.math.Ordering
 
 object ItineraryOps {
   def toMinutes(time: String): Int = {
@@ -64,5 +65,15 @@ object ItineraryOps {
     }
 
     loop(itinerary, 0)
+  }
+
+  given durationOrdering: Ordering[Itinerary] with {
+    def compare(a: Itinerary, b: Itinerary): Int =
+      totalDuration(a).compare(totalDuration(b))
+  }
+
+  given changesOrdering: Ordering[Itinerary] with {
+    def compare(a: Itinerary, b: Itinerary): Int =
+      busChanges(a).compare(busChanges(b))
   }
 }
