@@ -29,7 +29,7 @@ private def dfsRoutes(searchList: List[Route], destination: String, routes: List
     if (visited.contains(nextCity)) dfsRoutes(searchList.tail, destination, routes, visited, it)
     else {
       val newVisited = nextCity :: visited
-      val newIt = it :+ currentRoute
+      val newIt = currentRoute :: it
       val nextResult = searchPossible(nextCity, destination, routes, newVisited, newIt)
       val restResults = dfsRoutes(searchList.tail, destination, routes, visited, it)
       nextResult ++ restResults
