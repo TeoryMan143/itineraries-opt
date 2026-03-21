@@ -1,9 +1,12 @@
-import data.getRoutes
-import services.generateItineraries
+import data.{getRoutes, writeResults}
+import services.{ItinerariesSorter, generateItineraries}
+
 
 @main
 def main(): Unit = {
-  val routes = getRoutes("toy")
-  println(generateItineraries(routes, "Bogota", "Medellin"))
+  val routes = getRoutes("big")
+  val its = generateItineraries(routes, "Bogota", "Medellin")
+  val sortedTime = ItinerariesSorter.optimizeTravelTime(its);
+  writeResults(sortedTime, "time.txt")
 }
 

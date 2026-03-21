@@ -13,8 +13,20 @@ def routesFrom(origin: String, routes: List[Route], acc: List[Route] = List()): 
       else routesFrom(origin, rest, acc)
   }
 
+
+private def reverse(routes: List[Route]) : List[Route] = {
+  @tailrec
+  def loop(routes: List[Route], acc: List[Route] = Nil): List[Route] = {
+    routes match {
+      case Nil => acc
+      case h :: t => loop(t, h :: acc)
+    }
+  }
+  loop(routes)
+}
+
 private def searchPossible(origin:String, destination: String, routes: List[Route], visited: List[String], it: Itinerary): List[Itinerary] = {
-  if (origin == destination) List(it)
+  if (origin == destination) List(reverse(it))
   else {
     val possibleRoutes = routesFrom(origin, routes);
     dfsRoutes(possibleRoutes, destination, routes, visited, it)
