@@ -1,0 +1,79 @@
+package data
+
+import scala.annotation.tailrec
+import scala.math.Ordering
+
+object ItineraryOps {
+  def toMinutes(time: String): Int = {
+    val parts = time.split(":")
+    val hours = parts(0).toInt
+    val minutes = parts(1).toInt
+    hours * 60 + minutes
+  }
+
+  def durationToMinutes(duration: String): Int = toMinutes(duration)
+
+  def arrivalTime(route: Route): Int = {
+    val departure = toMinutes(RouteProps.departure(route))
+    val duration = durationToMinutes(RouteProps.duration(route))
+    (departure + duration) % (24 * 60)
+  }
+
+  def waitingTime(r1: Route, r2: Route): Int = {
+    val arrival = arrivalTime(r1)
+    val nextDeparture = toMinutes(RouteProps.departure(r2))
+
+    if (nextDeparture >= arrival)
+      nextDeparture - arrival
+    else
+      (24 * 60 - arrival) + nextDeparture
+  }
+
+
+  def totalDuration(itinerary: Itinerary): Int = {
+
+    @tailrec
+    def loop(itinerary: Itinerary, acc: Int): Int = {
+      itinerary match {
+        case Nil => acc
+
+        case route::Nil =>
+          acc + durationToMinutes(RouteProps.duration(route))
+
+        case r1 :: r2 :: rest =>
+          val dur = durationToMinutes(RouteProps.duration(r1))
+          val wait = waitingTime(r1, r2)
+
+          loop(r2 :: rest, acc + dur + wait)
+      }
+    }
+    loop(itinerary, 0)
+  }
+
+  def busChanges(itinerary: Itinerary): Int = {
+    @tailrec
+    def loop(itinerary: Itinerary, acc: Int): Int = {
+      itinerary match {
+
+        case Nil => acc
+
+        case route::Nil => acc
+
+        case route::rest => loop(rest, acc +1)
+
+      }
+    }
+
+    loop(itinerary, 0)
+  }
+
+  given durationOrdering: Ordering[Itinerary] with {
+    def compare(a: Itinerary, b: Itinerary): Int =
+      totalDuration(a).compare(totalDuration(b))
+  }
+
+  given changesOrdering: Ordering[Itinerary] with {
+    def compare(a: Itinerary, b: Itinerary): Int =
+      busChanges(a).compare(busChanges(b))
+  }
+}
