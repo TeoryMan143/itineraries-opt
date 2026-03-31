@@ -14,17 +14,16 @@ def routesFrom(origin: String, routes: List[Route], acc: List[Route] = List()): 
   }
 
 
-private def reverse(routes: List[Route]) : List[Route] = {
+def reverse[A](list: List[A]): List[A] = {
   @tailrec
-  def loop(routes: List[Route], acc: List[Route] = Nil): List[Route] = {
-    routes match {
-      case Nil => acc
-      case h :: t => loop(t, h :: acc)
+  def loop(remaining: List[A], acc: List[A]): List[A] =
+    remaining match {
+      case Nil     => acc
+      case h :: t  => loop(t, h :: acc)
     }
-  }
-  loop(routes)
-}
 
+  loop(list, Nil)
+}
 private def searchPossible(origin:String, destination: String, routes: List[Route], visited: List[String], it: Itinerary): List[Itinerary] = {
   if (origin == destination) List(reverse(it))
   else {

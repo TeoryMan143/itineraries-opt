@@ -41,16 +41,16 @@ object ItinerariesSorter {
                      remaining: List[(Itinerary, A)],
                      acc: List[(Itinerary, A)]
                    ): List[(Itinerary, A)] =
-          if acc.length >= 3 then acc.reverse
+          if acc.length >= 3 then reverse(acc)
           else
             remaining match {
-              case Nil => acc.reverse
+              case Nil => reverse(acc)
 
               case (it, value) :: rest =>
                 if valid(value) && ord.equiv(value, bestValue) then
                   collect(rest, (it, value) :: acc)
                 else
-                  acc.reverse
+                  reverse(acc)
             }
 
         collect(tuples, Nil)
@@ -70,7 +70,7 @@ object ItinerariesSorter {
     optimizeBy(
       itineraries,
       it => ItineraryOps.waitingMinutes(it, appointment),
-      _ > 0
+      _ >= 0
     )
     
   def optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary,Int)] = {
