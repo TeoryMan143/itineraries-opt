@@ -29,6 +29,19 @@ object ItineraryOps {
       (24 * 60 - arrival) + nextDeparture
   }
 
+  def waitingMinutes(itinerary: Itinerary, appointment: String): Int = {
+
+    itinerary match {
+      case Nil => 0
+
+      case _ =>
+        val lastRoute = itinerary.last
+        val arrival = arrivalTime(lastRoute)
+        val appointmentTime = toMinutes(appointment)
+
+        appointmentTime - arrival
+    }
+  }
 
   def totalDuration(itinerary: Itinerary): Int = {
 
@@ -60,6 +73,33 @@ object ItineraryOps {
       }
     }
 
+    loop(itinerary, 0)
+  }
+
+  def totalDistance(itinerary: Itinerary): Int = {
+    @tailrec
+    def loop(itinerary: Itinerary, acc: Int): Int = {
+      itinerary match {
+        case Nil => acc
+        case route::rest => loop(rest, acc+ RouteProps.distance(route))
+      }
+    }
+    loop(itinerary, 0)
+  }
+
+  def operatorChanges(itinerary: Itinerary): Int = {
+    @tailrec
+    def loop(itinerary: Itinerary, acc: Int):Int = {
+      itinerary match {
+        case Nil=> acc
+        case _ :: Nil => acc
+        case route1 :: route2 :: rest =>
+          val change =
+            if(RouteProps.operator(route1) != RouteProps.operator(route2)) 1
+            else 0
+          loop(route2::rest, acc+change)
+      }
+    }
     loop(itinerary, 0)
   }
 

@@ -10,6 +10,69 @@ object ItinerariesSorter {
       ordB.compare(a._2, b._2)
   }
 
+  def optimizeBy[A](
+                     itineraries: List[Itinerary],
+                     metric: Itinerary => A,
+                     valid: A => Boolean = (_: A) => true
+                   )(using ord: Ordering[A]): List[(Itinerary, A)] = {
+
+    val sorted = quickSort(buildTuple(itineraries, metric))
+
+    @annotation.tailrec
+    def skipInvalid(
+                     remaining: List[(Itinerary, A)]
+                   ): List[(Itinerary, A)] =
+      remaining match {
+        case Nil => Nil
+        case (_, value) :: rest =>
+          if valid(value) then remaining
+          else skipInvalid(rest)
+      }
+
+    val tuples = skipInvalid(sorted)
+
+    tuples match {
+      case Nil => Nil
+
+      case (_, bestValue) :: _ =>
+
+        @annotation.tailrec
+        def collect(
+                     remaining: List[(Itinerary, A)],
+                     acc: List[(Itinerary, A)]
+                   ): List[(Itinerary, A)] =
+          if acc.length >= 3 then reverse(acc)
+          else
+            remaining match {
+              case Nil => reverse(acc)
+
+              case (it, value) :: rest =>
+                if valid(value) && ord.equiv(value, bestValue) then
+                  collect(rest, (it, value) :: acc)
+                else
+                  reverse(acc)
+            }
+
+        collect(tuples, Nil)
+    }
+  }
+
+  def optimizeDistance(itineraries: List[Itinerary]) =
+    optimizeBy(itineraries, ItineraryOps.totalDistance)
+
+  def optimizeOperatorChanges(itineraries: List[Itinerary]) =
+    optimizeBy(itineraries, ItineraryOps.operatorChanges)
+
+  def optimizeWaitingTime(
+                           itineraries: List[Itinerary],
+                           appointment: String
+                         ) =
+    optimizeBy(
+      itineraries,
+      it => ItineraryOps.waitingMinutes(it, appointment),
+      _ >= 0
+    )
+    
   def optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary,Int)] = {
     val itsWithTime = buildTuple(itineraries, ItineraryOps.totalDuration)
     quickSort(itsWithTime)
