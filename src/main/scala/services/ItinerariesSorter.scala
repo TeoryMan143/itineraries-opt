@@ -16,36 +16,44 @@ object ItinerariesSorter {
                      valid: A => Boolean = (_: A) => true
                    )(using ord: Ordering[A]): List[(Itinerary, A)] = {
 
-    val tuples =
-      quickSort(buildTuple(itineraries, metric))
-        .filter(t => valid(t._2))
+    val sorted = quickSort(buildTuple(itineraries, metric))
+
+    @annotation.tailrec
+    def skipInvalid(
+                     remaining: List[(Itinerary, A)]
+                   ): List[(Itinerary, A)] =
+      remaining match {
+        case Nil => Nil
+        case (_, value) :: rest =>
+          if valid(value) then remaining
+          else skipInvalid(rest)
+      }
+
+    val tuples = skipInvalid(sorted)
 
     tuples match {
       case Nil => Nil
 
-      case (_, bestValue) :: _ => {
+      case (_, bestValue) :: _ =>
 
-        @tailrec
+        @annotation.tailrec
         def collect(
                      remaining: List[(Itinerary, A)],
                      acc: List[(Itinerary, A)]
-                   ): List[(Itinerary, A)] = {
-
+                   ): List[(Itinerary, A)] =
           if acc.length >= 3 then acc.reverse
           else
             remaining match {
               case Nil => acc.reverse
 
               case (it, value) :: rest =>
-                if ord.equiv(value, bestValue) then
+                if valid(value) && ord.equiv(value, bestValue) then
                   collect(rest, (it, value) :: acc)
                 else
                   acc.reverse
             }
-        }
 
-        collect(tuples, List.empty[(Itinerary, A)])
-      }
+        collect(tuples, Nil)
     }
   }
 
