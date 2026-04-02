@@ -10,7 +10,7 @@ object ItinerariesSorter {
       ordB.compare(a._2, b._2)
   }
 
-  def optimizeBy[A](
+  private def optimizeBy[A](
                      itineraries: List[Itinerary],
                      metric: Itinerary => A,
                      valid: A => Boolean = (_: A) => true
@@ -18,7 +18,7 @@ object ItinerariesSorter {
 
     val sorted = quickSort(buildTuple(itineraries, metric))
 
-    @annotation.tailrec
+    @tailrec
     def skipInvalid(
                      remaining: List[(Itinerary, A)]
                    ): List[(Itinerary, A)] =
@@ -36,7 +36,7 @@ object ItinerariesSorter {
 
       case (_, bestValue) :: _ =>
 
-        @annotation.tailrec
+        @tailrec
         def collect(
                      remaining: List[(Itinerary, A)],
                      acc: List[(Itinerary, A)]
@@ -57,28 +57,28 @@ object ItinerariesSorter {
     }
   }
 
-  def optimizeDistance(itineraries: List[Itinerary]) =
+  def optimizeDistance(itineraries: List[Itinerary]): List[(Itinerary, Int)] =
     optimizeBy(itineraries, ItineraryOps.totalDistance)
 
-  def optimizeOperatorChanges(itineraries: List[Itinerary]) =
+  def optimizeOperatorChanges(itineraries: List[Itinerary]): List[(Itinerary, Int)] =
     optimizeBy(itineraries, ItineraryOps.operatorChanges)
 
   def optimizeWaitingTime(
                            itineraries: List[Itinerary],
                            appointment: String
-                         ) =
+                         ): List[(Itinerary, Int)] =
     optimizeBy(
       itineraries,
       it => ItineraryOps.waitingMinutes(it, appointment),
       _ >= 0
     )
-    
-  def optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary,Int)] = {
+
+  def optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary, Int)] = {
     val itsWithTime = buildTuple(itineraries, ItineraryOps.totalDuration)
     quickSort(itsWithTime)
   }
 
-  def optimizeNumberTransfers(itineraries: List[Itinerary]): List[(Itinerary,Int)] = {
+  def optimizeNumberTransfers(itineraries: List[Itinerary]): List[(Itinerary, Int)] = {
     val itsWithTransfers = buildTuple(itineraries, ItineraryOps.busChanges)
     quickSort(itsWithTransfers)
   }
