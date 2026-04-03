@@ -63,6 +63,7 @@ object ItinerariesSorter {
   def optimizeOperatorChanges(itineraries: List[Itinerary]): List[(Itinerary, Int)] =
     optimizeBy(itineraries, ItineraryOps.operatorChanges)
 
+
   def optimizeArrivalTime(
                            itineraries: List[Itinerary],
                            hour: Int,
