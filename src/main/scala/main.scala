@@ -61,7 +61,6 @@ def menu(): Unit = {
 }
 
 @tailrec
-
 def chooseCity(prompt: String, cities: List[String]): String = {
 
   println(prompt)
