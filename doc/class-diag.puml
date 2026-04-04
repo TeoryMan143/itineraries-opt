@@ -1,0 +1,26 @@
+@startuml
+
+class Route {
+    + origin: String
+    + destination: String
+    + operator: String
+    + distance: Int
+    + departure: String
+    + duration: String
+}
+
+class Itinerary {
+    --
+    - toMinutes(time: String): Int
+    - arrivalTime(route: Route): Int
+    - waitingTime(r1: Route, r2: Route): Int
+    + totalDuration(): Int
+    + totalDistance(): Int
+    + waitingMinutes(appointment: String): Int
+    + busChanges(): Int
+    + operatorChanges(): Int
+}
+
+Itinerary "1" --* "1..*" Route
+
+@enduml
