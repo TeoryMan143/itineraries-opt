@@ -1,7 +1,7 @@
 import data.{collectCities, getRoutes, writeResults}
-import services.{ItinerariesSorter, generateItineraries}
-import scala.annotation.tailrec
+import services.{ItinerariesDnCOptimizer, ItinerariesOptimizer, ItinerariesTailOptimizer, generateItineraries}
 
+import scala.annotation.tailrec
 import scala.io.StdIn.readLine
 
 
@@ -11,11 +11,18 @@ def main(): Unit = {
 }
 
 def menu(): Unit = {
-  val routes = getRoutes("big")
+  val routes = getRoutes("medium")
   val cities = collectCities(routes)
   val origin = chooseCity("Choose origin city:", cities)
   val destiny = chooseCity("Choose destiny city:", cities)
   val its = generateItineraries(routes, origin, destiny)
+
+  println(s"${its.length} itineraries generated")
+
+  val opt: ItinerariesOptimizer = askIntInRange("Solve by tail(1) or divide and conquer(2)", 1, 2) match {
+    case 1 => ItinerariesTailOptimizer()
+    case 2 => ItinerariesDnCOptimizer()
+  }
 
   println(
     """
@@ -34,25 +41,25 @@ def menu(): Unit = {
   readLine() match {
 
     case "1" =>
-      val totalTimeResults = ItinerariesSorter.optimizeTravelTime(its)
+      val totalTimeResults = opt.optimizeTravelTime(its)
       writeResults(totalTimeResults, "SortedByTotalTime.txt")
 
     case "2" =>
-      val busChangesResults = ItinerariesSorter.optimizeNumberTransfers(its)
+      val busChangesResults = opt.optimizeNumberTransfers(its)
       writeResults(busChangesResults, "SortedByBusTransfers.txt")
 
     case "3" =>
-      val totalDistanceResults = ItinerariesSorter.optimizeDistance(its)
+      val totalDistanceResults = opt.optimizeDistance(its)
       writeResults(totalDistanceResults, "OptimizedTotalDistance.txt")
 
     case "4" =>
-      val operatorChangesResults = ItinerariesSorter.optimizeOperatorChanges(its)
+      val operatorChangesResults = opt.optimizeOperatorChanges(its)
       writeResults(operatorChangesResults, "OptimizedByOperatorChanges.txt")
 
     case "5" =>
       val hour = askIntInRange("Enter hour (0–23):", 0, 23)
       val minutes = askIntInRange("Enter minutes (0-59)", 0, 59)
-      val arrivalTimeResults = ItinerariesSorter.optimizeArrivalTime(its, hour, minutes)
+      val arrivalTimeResults = opt.optimizeArrivalTime(its, hour, minutes)
       writeResults(arrivalTimeResults, "OptimizedByArrivalTime.txt")
     case _ =>
       println("Invalid option.")

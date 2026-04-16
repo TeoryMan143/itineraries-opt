@@ -4,12 +4,7 @@ import data.{Itinerary, ItineraryOps}
 
 import scala.annotation.tailrec
 
-object ItinerariesSorter {
-  given orderingBySecond[A, B](using ordB: Ordering[B]): Ordering[(A, B)] with {
-    def compare(a: (A, B), b: (A, B)): Int =
-      ordB.compare(a._2, b._2)
-  }
-
+class ItinerariesTailOptimizer extends ItinerariesOptimizer {
   private def getSmallest[A](l: List[A])(implicit ord: Ordering[A]): A = {
     @tailrec
     def loop(l: List[A], min: A): A = {
@@ -22,21 +17,6 @@ object ItinerariesSorter {
     }
 
     loop(l, l.head)
-  }
-
-  private def filterList[A](l: List[A], isValid: A => Boolean): List[A] = {
-    @tailrec
-    def loop(l: List[A], acc: List[A] = Nil): List[A] = {
-      l match {
-        case Nil => acc
-        case h :: t => {
-          if isValid(h) then loop(t, h :: acc)
-          else loop(t, acc)
-        }
-      }
-    }
-
-    loop(l)
   }
 
   private def minimize[A](
@@ -75,39 +55,17 @@ object ItinerariesSorter {
                          ): List[(Itinerary, Int)] =
     minimize(
       itineraries,
-      it => ItineraryOps.waitingMinutes(it, s"${hour}:${minute}"),
+      ItineraryOps.waitingMinutes(_, s"${hour}:${minute}"),
       _ >= 0
     )
 
   def optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary, Int)] = {
     val itsWithTime = buildTuple(itineraries, ItineraryOps.totalDuration)
-    quickSort(itsWithTime)
+    insertionSort(itsWithTime)
   }
 
   def optimizeNumberTransfers(itineraries: List[Itinerary]): List[(Itinerary, Int)] = {
     val itsWithTransfers = buildTuple(itineraries, ItineraryOps.busChanges)
-    quickSort(itsWithTransfers)
-  }
-
-  def formatResults(results: List[(Itinerary, Int | Double)]): String = {
-    @tailrec
-    def loop(res: List[(Itinerary, Int | Double)], acc: String): String = {
-      res match {
-        case Nil => acc
-        case (it, value) :: rest =>
-          val formatted =
-            s"""
-               |========================
-               |Itinerary:
-               |${ItineraryOps.toString(it)}
-               |Metric: $value
-               |========================
-               |""".stripMargin
-
-          loop(rest, acc + formatted)
-      }
-    }
-
-    loop(results, "")
+    insertionSort(itsWithTransfers)
   }
 }
