@@ -1,14 +1,18 @@
-# Test Design – ItinerariesSorter
+# Test Design – ItinerariesOptimizer
 
 ## 1. Objective
 
-The purpose of these tests is to validate the correctness of the optimization functions implemented in the `ItinerariesSorter` module. These functions operate over a list of itineraries and return optimal results according to different metrics such as distance, travel time, transfers, operator changes, and arrival time.
+The purpose of these tests is to validate the correctness of the optimization functions implemented in the
+`ItinerariesOptimizer` trait and its two concrete implementations: `ItinerariesTailOptimizer` and
+`ItinerariesDnCOptimizer`. These implementations operate over a list of itineraries and return optimal results according
+to different metrics such as distance, travel time, transfers, operator changes, and arrival time.
 
 ---
 
 ## 2. Test Environment
 
 - Datasets: `toy.csv`, `small.csv`, `medium.csv`, `big.csv`
+- Implementations under test: `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 ---
 
@@ -38,6 +42,10 @@ The expected main routes for Bogota → Cartagena are:
 1. Bogotá → Medellín → Cartagena (415 + 640 = **1055 km** — best in all datasets)
 2. Bogotá → Cali → Cartagena (460 + 900 = 1360 km — second best in toy)
 
+Each test case is executed against both `ItinerariesTailOptimizer` and `ItinerariesDnCOptimizer` to verify that both
+implementations produce equivalent and correct results despite using different internal algorithms (tail-recursive
+selection-based minimization vs. quicksort-based divide and conquer).
+
 ---
 
 ## 4. Test Cases
@@ -52,6 +60,8 @@ Verify that at least one valid itinerary is generated.
 **Input:**
 Routes from `toy.csv`, origin = Bogota, destination = Cartagena
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 At least one itinerary exists.
 
@@ -62,6 +72,8 @@ At least one itinerary exists.
 **Description:**
 Verify that itineraries are sorted in ascending order by total distance.
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 Distances must be sorted.
 
@@ -71,6 +83,8 @@ Distances must be sorted.
 
 **Description:**
 Verify that at most 3 optimal itineraries are returned.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Result size ≤ 3
@@ -86,6 +100,8 @@ Verify that the best itinerary corresponds to the minimum distance.
 - Bogotá → Medellín → Cartagena = 415 + 640 = 1055 km
 - Bogotá → Cali → Cartagena = 460 + 900 = 1360 km
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 Minimum distance = 1055
 
@@ -95,6 +111,8 @@ Minimum distance = 1055
 
 **Description:**
 Verify that itineraries are sorted by total travel time.
+
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
 
 **Expected Result:**
 Times are sorted in ascending order.
@@ -106,6 +124,8 @@ Times are sorted in ascending order.
 **Description:**
 Verify that itineraries are sorted by number of transfers.
 
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
+
 **Expected Result:**
 Transfers are sorted.
 
@@ -115,6 +135,8 @@ Transfers are sorted.
 
 **Description:**
 Verify that the function returns itineraries with the minimum number of operator changes.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 All results have the same (minimum) value.
@@ -128,6 +150,8 @@ Verify that all returned itineraries satisfy the arrival constraint.
 
 **Input:**
 Arrival limit = 20:00
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 All values ≥ 0 (valid waiting time)
@@ -144,6 +168,8 @@ Verify that at least one valid itinerary is generated.
 **Input:**
 Routes from `small.csv`, origin = Bogota, destination = Cartagena
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 At least one itinerary exists.
 
@@ -154,6 +180,8 @@ At least one itinerary exists.
 **Description:**
 Verify that itineraries are sorted in ascending order by total distance.
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 Distances must be sorted.
 
@@ -163,6 +191,8 @@ Distances must be sorted.
 
 **Description:**
 Verify that at most 3 optimal itineraries are returned.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Result size ≤ 3
@@ -175,9 +205,10 @@ Result size ≤ 3
 Verify that the best itinerary corresponds to the minimum distance.
 
 **Analysis:**
-
 - Bogotá → Medellín → Cartagena = 415 + 640 = 1055 km
 - No alternative path in `small.csv` undercuts this value.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Minimum distance = 1055
@@ -189,6 +220,8 @@ Minimum distance = 1055
 **Description:**
 Verify that itineraries are sorted by total travel time.
 
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
+
 **Expected Result:**
 Times are sorted in ascending order.
 
@@ -199,6 +232,8 @@ Times are sorted in ascending order.
 **Description:**
 Verify that itineraries are sorted by number of transfers.
 
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
+
 **Expected Result:**
 Transfers are sorted.
 
@@ -208,6 +243,8 @@ Transfers are sorted.
 
 **Description:**
 Verify that the function returns itineraries with the minimum number of operator changes.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 All results have the same (minimum) value.
@@ -222,6 +259,8 @@ Verify that all returned itineraries satisfy the arrival constraint.
 **Input:**
 Arrival limit = 20:00
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 All values ≥ 0 (valid waiting time)
 
@@ -234,6 +273,8 @@ Verify that a single-leg route is recognized as having 0 transfers.
 
 **Input:**
 Routes from `small.csv`, origin = Bogota, destination = Villavicencio
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Best result has 0 transfers.
@@ -249,8 +290,9 @@ Verify the minimum distance for a direct single-leg route.
 Routes from `small.csv`, origin = Bogota, destination = Villavicencio
 
 **Analysis:**
-
 - Bogotá → Villavicencio = 120 km (direct, only path available)
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Minimum distance = 120
@@ -267,6 +309,8 @@ Verify that at least one valid itinerary is generated.
 **Input:**
 Routes from `medium.csv`, origin = Bogota, destination = Cartagena
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 At least one itinerary exists.
 
@@ -277,6 +321,8 @@ At least one itinerary exists.
 **Description:**
 Verify that itineraries are sorted in ascending order by total distance.
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 Distances must be sorted.
 
@@ -286,6 +332,8 @@ Distances must be sorted.
 
 **Description:**
 Verify that at most 3 optimal itineraries are returned.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Result size ≤ 3
@@ -298,9 +346,10 @@ Result size ≤ 3
 Verify that the best itinerary corresponds to the minimum distance.
 
 **Analysis:**
-
 - Bogotá → Medellín → Cartagena = 415 + 640 = 1055 km
 - No alternative path in `medium.csv` undercuts this value.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Minimum distance = 1055
@@ -312,6 +361,8 @@ Minimum distance = 1055
 **Description:**
 Verify that itineraries are sorted by total travel time.
 
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
+
 **Expected Result:**
 Times are sorted in ascending order.
 
@@ -322,6 +373,8 @@ Times are sorted in ascending order.
 **Description:**
 Verify that itineraries are sorted by number of transfers.
 
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
+
 **Expected Result:**
 Transfers are sorted.
 
@@ -331,6 +384,8 @@ Transfers are sorted.
 
 **Description:**
 Verify that the function returns itineraries with the minimum number of operator changes.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 All results have the same (minimum) value.
@@ -344,6 +399,8 @@ Verify that all returned itineraries satisfy the arrival constraint.
 
 **Input:**
 Arrival limit = 20:00
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 All values ≥ 0 (valid waiting time)
@@ -359,6 +416,8 @@ are explored.
 **Input:**
 Routes from `medium.csv`, origin = Bogota, destination = Cartagena
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 More than one itinerary is generated.
 
@@ -371,6 +430,8 @@ Verify that a single-leg route is recognized as having 0 transfers.
 
 **Input:**
 Routes from `medium.csv`, origin = Bogota, destination = Bucaramanga
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Best result has 0 transfers.
@@ -386,8 +447,9 @@ Verify the minimum distance for a direct single-leg route.
 Routes from `medium.csv`, origin = Bogota, destination = Bucaramanga
 
 **Analysis:**
-
 - Bogotá → Bucaramanga = 400 km (direct, shortest available path)
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Minimum distance = 400
@@ -404,6 +466,8 @@ Verify that at least one valid itinerary is generated.
 **Input:**
 Routes from `big.csv`, origin = Bogota, destination = Cartagena
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 At least one itinerary exists.
 
@@ -414,6 +478,8 @@ At least one itinerary exists.
 **Description:**
 Verify that itineraries are sorted in ascending order by total distance.
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 Distances must be sorted.
 
@@ -423,6 +489,8 @@ Distances must be sorted.
 
 **Description:**
 Verify that at most 3 optimal itineraries are returned.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Result size ≤ 3
@@ -435,10 +503,11 @@ Result size ≤ 3
 Verify that the best itinerary corresponds to the minimum distance.
 
 **Analysis:**
-
 - Bogotá → Medellín → Cartagena = 415 + 640 = 1055 km
 - All alternative multi-hop paths through the larger graph (e.g. via Montería or Sincelejo) result in greater total
   distances.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Minimum distance = 1055
@@ -450,6 +519,8 @@ Minimum distance = 1055
 **Description:**
 Verify that itineraries are sorted by total travel time.
 
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
+
 **Expected Result:**
 Times are sorted in ascending order.
 
@@ -460,6 +531,8 @@ Times are sorted in ascending order.
 **Description:**
 Verify that itineraries are sorted by number of transfers.
 
+**Implementations:** `ItinerariesTailOptimizer` (uses selection sort), `ItinerariesDnCOptimizer` (uses quicksort)
+
 **Expected Result:**
 Transfers are sorted.
 
@@ -469,6 +542,8 @@ Transfers are sorted.
 
 **Description:**
 Verify that the function returns itineraries with the minimum number of operator changes.
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 All results have the same (minimum) value.
@@ -483,6 +558,8 @@ Verify that all returned itineraries satisfy the arrival constraint.
 **Input:**
 Arrival limit = 20:00
 
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
+
 **Expected Result:**
 All values ≥ 0 (valid waiting time)
 
@@ -491,11 +568,13 @@ All values ≥ 0 (valid waiting time)
 #### TC38 – Scales Beyond toy Dataset
 
 **Description:**
-Verify that the bigger graph produces more itineraries than the toy dataset, confirming the sorter scales with graph
+Verify that the bigger graph produces more itineraries than the toy dataset, confirming both optimizers scale with graph
 size.
 
 **Input:**
 Routes from `big.csv` vs `toy.csv`, same origin = Bogota, destination = Cartagena
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 big itinerary count > toy itinerary count
@@ -509,6 +588,8 @@ Verify that a single-leg route is recognized as having 0 transfers.
 
 **Input:**
 Routes from `big.csv`, origin = Bogota, destination = Villavicencio
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Best result has 0 transfers.
@@ -524,8 +605,9 @@ Verify the minimum distance for a direct single-leg route.
 Routes from `big.csv`, origin = Bogota, destination = Villavicencio
 
 **Analysis:**
-
 - Bogotá → Villavicencio = 120 km (direct, shortest available path)
+
+**Implementations:** `ItinerariesTailOptimizer`, `ItinerariesDnCOptimizer`
 
 **Expected Result:**
 Minimum distance = 120
