@@ -1,6 +1,6 @@
 package services
 
-import data.getRoutes
+import data.loader
 import org.scalatest.funsuite.AnyFunSuite
 
 class ItinerariesOptimizerTest extends AnyFunSuite {
@@ -13,7 +13,7 @@ class ItinerariesOptimizerTest extends AnyFunSuite {
   // ---------------- TOY ----------------
 
   private val toyItineraries =
-    generateItineraries(getRoutes("toy"), "Bogota", "Cartagena")
+    generateItineraries(loader("toy"), "Bogota", "Cartagena")
 
   test("toy: should generate at least one itinerary") {
     assert(toyItineraries.nonEmpty)
@@ -71,7 +71,7 @@ class ItinerariesOptimizerTest extends AnyFunSuite {
   // ---------------- SMALL ----------------
 
   private val smallItineraries =
-    generateItineraries(getRoutes("small"), "Bogota", "Cartagena")
+    generateItineraries(loader("small"), "Bogota", "Cartagena")
 
   test("small: should generate itineraries") {
     assert(smallItineraries.nonEmpty)
@@ -86,7 +86,7 @@ class ItinerariesOptimizerTest extends AnyFunSuite {
   }
 
   private val smallDirect =
-    generateItineraries(getRoutes("small"), "Bogota", "Villavicencio")
+    generateItineraries(loader("small"), "Bogota", "Villavicencio")
 
   test("small: direct route has 0 transfers") {
     optimizers.foreach { opt =>
@@ -105,7 +105,7 @@ class ItinerariesOptimizerTest extends AnyFunSuite {
   // ---------------- MEDIUM ----------------
 
   private val mediumItineraries =
-    generateItineraries(getRoutes("medium"), "Bogota", "Cartagena")
+    generateItineraries(loader("medium"), "Bogota", "Cartagena")
 
   test("medium: multiple itineraries exist") {
     assert(mediumItineraries.length > 1)
@@ -119,7 +119,7 @@ class ItinerariesOptimizerTest extends AnyFunSuite {
   }
 
   private val mediumDirect =
-    generateItineraries(getRoutes("medium"), "Bogota", "Bucaramanga")
+    generateItineraries(loader("medium"), "Bogota", "Bucaramanga")
 
   test("medium: direct route has 0 transfers") {
     optimizers.foreach { opt =>
@@ -138,7 +138,7 @@ class ItinerariesOptimizerTest extends AnyFunSuite {
   // ---------------- BIG ----------------
 
   private val bigItineraries =
-    generateItineraries(getRoutes("big"), "Bogota", "Cartagena")
+    generateItineraries(loader("big"), "Bogota", "Cartagena")
 
   test("big: generates more itineraries than toy") {
     assert(bigItineraries.length > toyItineraries.length)
@@ -152,7 +152,7 @@ class ItinerariesOptimizerTest extends AnyFunSuite {
   }
 
   private val bigDirect =
-    generateItineraries(getRoutes("big"), "Bogota", "Villavicencio")
+    generateItineraries(loader("big"), "Bogota", "Villavicencio")
 
   test("big: direct route has 0 transfers") {
     optimizers.foreach { opt =>
