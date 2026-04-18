@@ -1,4 +1,4 @@
-import data.{collectCities, getRoutes, writeResults}
+import data.{DataSet, collectCities, loader, writeResults}
 import services.{ItinerariesDnCOptimizer, ItinerariesOptimizer, ItinerariesTailOptimizer, generateItineraries}
 
 import scala.annotation.tailrec
@@ -11,7 +11,7 @@ def main(): Unit = {
 }
 
 def menu(): Unit = {
-  val routes = getRoutes("medium")
+  val routes = loader(askDataSet())
   val cities = collectCities(routes)
   val origin = chooseCity("Choose origin city:", cities)
   val destiny = chooseCity("Choose destiny city:", cities)
@@ -63,6 +63,28 @@ def menu(): Unit = {
       writeResults(arrivalTimeResults, "OptimizedByArrivalTime.txt")
     case _ =>
       println("Invalid option.")
+  }
+}
+
+def askDataSet(): DataSet = {
+  println(
+    """
+      |============================
+      |      SELECT DATASET
+      |============================
+      |1. Toy
+      |2. Small
+      |3. Medium
+      |4. Big
+      |============================
+      |Choose an option:
+      |""".stripMargin)
+
+  askIntInRange("", 1, 4) match {
+    case 1 => "toy"
+    case 2 => "small"
+    case 3 => "medium"
+    case 4 => "big"
   }
 }
 

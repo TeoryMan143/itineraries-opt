@@ -8,7 +8,6 @@ def insertionSort[T](list: List[T])(implicit ord: Ordering[T]): List[T] = {
   def insert(elem: T, sorted: List[T], acc: List[T]): List[T] =
     sorted match {
       case Nil =>
-        // insert at the end
         acc.reverse ::: (elem :: Nil)
 
       case head :: tail =>
