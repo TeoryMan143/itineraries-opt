@@ -7,8 +7,8 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="C:\Users\LENOVO\Documents\code\tarea-integradora-1-tarogenics" />
-            <option value="C:\Users\LENOVO\Documents\code\tarea-integradora-1-tarogenics\project" />
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/project" />
           </set>
         </option>
         <option name="resolveSbtClassifiers" value="true" />
