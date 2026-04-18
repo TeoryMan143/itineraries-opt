@@ -1,26 +1,68 @@
 @startuml
 
-class Route {
-    + origin: String
-    + destination: String
-    + operator: String
-    + distance: Int
-    + departure: String
-    + duration: String
-}
+package data {
+    class Route {
+        + origin: String
+        + destination: String
+        + operator: String
+        + distance: Int
+        + departure: String
+        + duration: String
+    }
 
-class Itinerary {
-    --
-    - toMinutes(time: String): Int
-    - arrivalTime(route: Route): Int
-    - waitingTime(r1: Route, r2: Route): Int
-    + totalDuration(): Int
-    + totalDistance(): Int
-    + waitingMinutes(appointment: String): Int
-    + busChanges(): Int
-    + operatorChanges(): Int
+    class Itinerary {
+        --
+        - toMinutes(time: String): Int
+        - arrivalTime(route: Route): Int
+        - waitingTime(r1: Route, r2: Route): Int
+        + totalDuration(): Int
+        + totalDistance(): Int
+        + waitingMinutes(appointment: String): Int
+        + busChanges(): Int
+        + operatorChanges(): Int
+    }
 }
 
 Itinerary "1" --* "1..*" Route
+
+package services {
+
+    interface ItinerariesOptimizer {
+        + formatResults(results: List[(Itinerary, Int | Double)]): String
+        + filterList(l: List[A], isValid: A => Boolean): List[A]
+        + optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeNumberTransfers(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeDistance(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeOperatorChanges(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeArrivalTime(itineraries: List[Itinerary], hour: Int, minute: Int): List[(Itinerary, Int)]
+        # orderingBySecond(using ordB: Ordering[B]): Ordering[(A, B)]
+    }
+
+    class ItinerariesDnCOptimizer {
+        + optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeNumberTransfers(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeDistance(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeOperatorChanges(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeArrivalTime(itineraries: List[Itinerary], hour: Int, minute: Int): List[(Itinerary, Int)]
+        - minimize(itineraries: List[Itinerary], metric: Itinerary => A, isValid: A => Boolean): List[(Itinerary, A)]
+    }
+
+    class ItinerariesTailOptimizer {
+        + optimizeTravelTime(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeNumberTransfers(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeDistance(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeOperatorChanges(itineraries: List[Itinerary]): List[(Itinerary, Int)]
+        + optimizeArrivalTime(itineraries: List[Itinerary], hour: Int, minute: Int): List[(Itinerary, Int)]
+        - minimize(itineraries: List[Itinerary], metric: Itinerary => A, isValid: A => Boolean): List[(Itinerary, A)]
+        - getSmallest(l: List[A]): A
+    }
+
+    ItinerariesOptimizer <|.. ItinerariesDnCOptimizer
+    ItinerariesOptimizer <|.. ItinerariesTailOptimizer
+}
+
+ItinerariesOptimizer ..> Itinerary : uses
+ItinerariesDnCOptimizer ..> Itinerary : uses
+ItinerariesTailOptimizer ..> Itinerary : uses
 
 @enduml
